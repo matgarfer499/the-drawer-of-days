@@ -14,6 +14,10 @@ pnpm check       # biome check (lint + format)
 pnpm check:fix   # biome check --write (auto-fix)
 ```
 
+## Checks
+
+Run in this order: `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+
 ## Architecture
 
 One screen, **no page scroll**. A **scene state machine** (hub-and-spoke) drives everything: a sealed box →
@@ -57,8 +61,8 @@ mounted once in `App`, never remounted per scene — the reason this is a Vite S
 
 ## Context7 MCP
 
-**Always use Context7 before writing code that touches a library API** (React, motion, R3F/three, Zustand,
-Howler, Tailwind, Zod, Vite). Do not rely on training-data signatures — versions move fast. Requires
+Library APIs here (React, motion, R3F/three, Zustand, Howler, Tailwind, Zod, Vite) move faster than
+training data: check Context7 before using one. Requires
 `CONTEXT7_API_KEY` in your environment (see `.env.example`); the token is never committed.
 
 ## Skills (`.claude/skills/`)
